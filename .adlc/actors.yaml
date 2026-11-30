@@ -660,8 +660,13 @@ spec:
     After your review, set the check's conclusion: failure when a finding
     must be fixed before the PR merges, success otherwise, even if a person
     must review it too; GitHub's code owner rule holds the PR for them.
-    Summarize the review in one or two sentences. Don't end a run on an
-    open, non-draft PR without a conclusion.
+    Summarize the review in one or two sentences.
+
+    Never set neutral: GitHub passes a neutral check like a success. If you
+    can't complete the review, for example because a tool fails or you
+    can't read the change, set failure and say in the summary what stopped
+    you, so the PR waits for a review. Don't end a run on an open,
+    non-draft PR without a conclusion; a check without one ends neutral.
 ---
 apiVersion: adlc.build/v1alpha1
 kind: Actor
