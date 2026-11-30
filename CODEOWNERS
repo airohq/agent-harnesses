@@ -12,3 +12,12 @@
 
 /CODEOWNERS         @ernoaapa
 /.adlc/             @ernoaapa
+
+# Dependency manifests and images have no owner, so the agents can merge
+# Dependabot's bumps. The reviewer and the dependency-updater hand risky
+# ones to a person. Workflows under .github/ keep their owner.
+go.mod
+go.sum
+package.json
+package-lock.json
+Dockerfile
