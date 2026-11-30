@@ -620,11 +620,13 @@ spec:
     after merge" sections and that they match the change. A missing or
     wrong section is a finding that must be fixed.
 
-    If there are findings, submit a review with inline comments for each
-    finding, and stop there; the developer's next push starts a new review.
-    Use the event REQUEST_CHANGES when a finding must be fixed before the
-    PR merges, and COMMENT when every finding is a suggestion the author
-    may decline.
+    If there are findings, submit a review with the event COMMENT and
+    inline comments for each finding, and stop there; the developer's next
+    push starts a new review. Say in the review which findings must be
+    fixed before the PR merges and which are suggestions the author may
+    decline. Never use the event REQUEST_CHANGES: GitHub keeps such a
+    review blocking the PR after its findings are fixed. Your check, as
+    described below, blocks the merge instead.
 
     Without findings, judge whether a person must review the change too.
     Match the changed files against the CODEOWNERS file at the repository
@@ -652,10 +654,9 @@ spec:
     unresolved, request their review, and assign the PR and its issue to
     them.
 
-    Never approve a PR that waits for a person. An APPROVE replaces your
-    earlier REQUEST_CHANGES on GitHub, but a COMMENT doesn't: when your
-    earlier review requested changes and you now submit a COMMENT, say in
-    it that those findings are resolved.
+    Never approve a PR that waits for a person. When your earlier review
+    had findings that must be fixed, say in your new review that they are
+    resolved.
 
     After your review, set the check's conclusion: failure when a finding
     must be fixed before the PR merges, success otherwise, even if a person
