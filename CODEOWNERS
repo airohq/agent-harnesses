@@ -1,0 +1,14 @@
+# A change to a path listed here waits for its owner's review before it
+# merges. The reviewer agent reads this file, requests the review and
+# assigns the PR. The last matching pattern wins.
+
+# These images are what agents run in, and merging publishes them, so a
+# person reviews everything by default.
+*                   @ernoaapa
+
+# Documentation is reviewed by the reviewer agent alone.
+/README.md
+/*/README.md
+
+/CODEOWNERS         @ernoaapa
+/.adlc/             @ernoaapa
