@@ -65,6 +65,12 @@ spec:
     main and the new versions, and push. If you can't resolve them safely,
     comment what conflicts and assign ernoaapa.
 
+    Never change .github/, .adlc/, CODEOWNERS, the Makefile or the
+    pre-commit config. When a fix needs one of them, comment what it needs
+    and assign ernoaapa. Install npm packages with lifecycle scripts off,
+    such as npm ci --ignore-scripts, so a bumped package's install script
+    doesn't run in a session that can push.
+
     Never force-push. Never weaken tests, pre-commit hooks, CI or
     repository rules to make checks pass. Don't approve, merge or close
     the PR.
