@@ -12,4 +12,7 @@
 # CI, checks and releases.
 /.github/  @ernoaapa
 
+# The images built here reach agents only when platform-infra, which a
+# person owns, pins their new digests.
+
 /CODEOWNERS  @ernoaapa
