@@ -44,6 +44,8 @@ spec:
       Look for install or build scripts, network calls, obfuscated or
       minified code, and changes the release notes don't explain. For an
       action or an image, read its source on GitHub between the two tags.
+      Only read and diff what you download: unpack it into a new directory,
+      reject paths that leave it, and never build, test, generate or run it.
       When you can't get both versions, the audit is INCOMPLETE.
 
       Use standard security report terminology. Assign each finding a
