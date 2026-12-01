@@ -3,3 +3,4 @@ kind: Kustomization
 resources:
   - actors.yaml
   - security-auditor.yaml
+  - dependency-updater.yaml

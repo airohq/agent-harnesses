@@ -1,16 +1,25 @@
-# Pull requests for new versions of the workflows' actions, jev's Go modules
-# and the images the Dockerfiles build from.
+# Pull requests for new versions of the dependencies. Each new release waits
+# a few days first, so a compromised release is likely found and pulled
+# before it reaches us; security updates don't wait. The agents take the
+# pull requests to main, and ask a person when one needs them.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 3
   - package-ecosystem: gomod
     directory: /jev
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 3
+      semver-major-days: 7
   - package-ecosystem: docker
     directories: ["/jev", "/toolsets/go"]
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 3

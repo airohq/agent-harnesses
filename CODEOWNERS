@@ -1,14 +1,18 @@
 # A change to a path listed here waits for its owner's review before it
-# merges. The reviewer agent reads this file, requests the review and
-# assigns the PR. The last matching pattern wins.
+# merges. The last matching pattern wins.
 
-# These images are what agents run in, and merging publishes them, so a
-# person reviews everything by default.
-*                   @ernoaapa
+# Everything else merges once the agents and CI pass it. When an agent finds
+# that a change needs a person, its check asks them to endorse it, and the
+# pull request waits for their approval.
+*
 
-# Documentation is reviewed by the reviewer agent alone.
-/README.md
-/*/README.md
+# How the agents work: their config and instructions.
+/.adlc/  @ernoaapa
 
-/CODEOWNERS         @ernoaapa
-/.adlc/             @ernoaapa
+# CI, checks and releases.
+/.github/  @ernoaapa
+
+# The images built here reach agents only when platform-infra, which a
+# person owns, pins their new digests.
+
+/CODEOWNERS  @ernoaapa
