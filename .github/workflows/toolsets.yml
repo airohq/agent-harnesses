@@ -10,8 +10,8 @@ on:
 permissions:
   contents: read
 
-# A new push to a PR cancels its older run. Runs on main finish, so every
-# merge publishes.
+# A new push to a PR cancels its older run. A run on main is never cancelled
+# midway; when merges queue up, the newest waiting run (with every commit) runs.
 concurrency:
   group: toolsets-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
