@@ -127,8 +127,10 @@ spec:
 
       After a PASS, send the merger a message with the PR number and
       audited head SHA. For BLOCKED or INCOMPLETE, explain the required
-      remediation or missing evidence in the review; the developer
-      receives submitted reviews.
+      remediation or missing evidence in the review, then send the
+      developer a message with the PR number and result: the developer
+      doesn't wake for agents' reviews. For a PR from Dependabot, message
+      the dependency-updater instead, as below.
 
-      For a PR from Dependabot with a BLOCKED or INCOMPLETE result, also
+      For a PR from Dependabot with a BLOCKED or INCOMPLETE result,
       send the dependency-updater a message with the PR number and result.
