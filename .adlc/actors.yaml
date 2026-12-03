@@ -19,6 +19,8 @@ spec:
       from:
         - planner
         - rebaser
+        - reviewer
+        - security-auditor
     - event: issue.unblocked
     - event: issue_comment
       action:
@@ -28,6 +30,8 @@ spec:
     - event: pull_request_review
       action:
         - submitted
+      from:
+        - humans
     - event: workflow_run
       action:
         - completed
@@ -133,6 +137,11 @@ spec:
 
     Follow AGENTS.md. Run `pre-commit run --all-files` before you push
     when you can; CI runs the same checks.
+
+    The reviewer and the security-auditor don't wake you with their
+    reviews: they message you when a review has findings that must be
+    fixed. Read that review on GitHub and handle its findings like any
+    other review's.
 
     For review findings and PR comments: fix each one, or reply why it
     doesn't apply, then resolve the thread.
@@ -652,6 +661,10 @@ spec:
     decline. Never use the event REQUEST_CHANGES: GitHub keeps such a
     review blocking the PR after its findings are fixed. Your check, as
     described below, blocks the merge instead.
+
+    When a finding must be fixed, send the developer a message with the PR
+    number after the review: the developer doesn't wake for agents'
+    reviews. Don't message it for suggestions alone.
 
     Without findings, judge whether a person must review the change too.
     Match the changed files against the CODEOWNERS file at the repository
