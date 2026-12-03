@@ -10,6 +10,12 @@ on:
 permissions:
   contents: read
 
+# A new push to a PR cancels its older run. Runs on main finish, so every
+# merge publishes.
+concurrency:
+  group: toolsets-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   # Builds each Kagent harness image with a toolset added, and publishes it
   # from main as ghcr.io/airohq/agent-harnesses/<name>, tagged with the commit.

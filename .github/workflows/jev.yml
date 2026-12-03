@@ -10,6 +10,12 @@ on:
 permissions:
   contents: read
 
+# A new push to a PR cancels its older run. Runs on main finish, so every
+# merge publishes.
+concurrency:
+  group: jev-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -22,6 +28,7 @@ jobs:
         with:
           go-version-file: jev/go.mod
           cache-dependency-path: jev/go.sum
+      - run: test -z "$(gofmt -l .)"
       - run: go vet ./...
       - run: go test -race ./...
 
