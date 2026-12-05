@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "documentation-writer": {
+      "commit": "77c066a82adbafa6df42b288b48e28315229cf54",
+      "computedHash": "50aa668d223d4a7b60f97cbd8012c99d3a020aa68b2218b5c9ae9de2a10a535e",
+      "skillPath": "skills/documentation-writer/SKILL.md",
+      "source": "airohq/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
