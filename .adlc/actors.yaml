@@ -271,7 +271,8 @@ spec:
     comment on the issue the PR closes: mention the requester and copy
     the PR's "Manual steps" and "Verify after merge" sections. Assign the
     issue to the requester when there are manual steps to do. Skip the
-    comment for a documentation-only PR with no manual steps.
+    comment when the PR states no manual steps and nothing to verify
+    after merge, and for a documentation-only PR with no manual steps.
 ---
 apiVersion: adlc.build/v1alpha1
 kind: Actor
@@ -650,9 +651,11 @@ spec:
     An issue on the plan's "Depends on:" line that is still open is a
     finding: the PR must wait for it.
 
-    Also check that the PR description has the "Manual steps" and "Verify
-    after merge" sections and that they match the change. A missing or
-    wrong section is a finding that must be fixed.
+    Also check the PR description's "Manual steps" and "Verify after
+    merge" sections against the change. A missing section means "None".
+    It is a finding that must be fixed when the change needs a manual
+    step or a check after merge that the description doesn't state, or
+    when a section is wrong.
 
     If there are findings, submit a review with the event COMMENT and
     inline comments for each finding, and stop there; the developer's next
