@@ -4,7 +4,7 @@ metadata:
   name: developer
 spec:
   harness: claude
-  model: opus-5.5
+  model: opus
   triggers:
     - event: projects_v2_item
       action:

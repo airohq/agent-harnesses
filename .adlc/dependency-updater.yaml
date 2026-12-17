@@ -4,7 +4,7 @@ metadata:
   name: dependency-updater
 spec:
   harness: claude-go
-  model: opus-5.5
+  model: opus
   session: pr
   network:
     allowed:
