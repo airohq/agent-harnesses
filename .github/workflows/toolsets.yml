@@ -31,11 +31,11 @@ jobs:
         include:
           - name: claude-go
             toolset: go
-            harness: ghcr.io/kagent-dev/kagent/claude-harness:1.0.1@sha256:111d28bc8552469b028d91ecd2352c9d44811aba07be12b1e6868db7948f904e
+            harness: ghcr.io/kagent-dev/kagent/claude-harness:1.1.0@sha256:555f9e9b36bb7d3640bbb8b87eb4e2bc40ee3dd2b51552fdbd4cc5de03e6a435
             check: go version && claude --version && test -r /etc/claude-code/managed-settings.json
           - name: codex-go
             toolset: go
-            harness: ghcr.io/kagent-dev/kagent/codex-harness:1.0.1@sha256:6885f229b4ee70c9babf37f89ef5d93438eab049875e5bc129799fef6e4cfd19
+            harness: ghcr.io/kagent-dev/kagent/codex-harness:1.1.0@sha256:c1c8b5e7784fd8ac164dcbded6f12a21d96b2e57da99ae6100a56cfc8abbfa33
             check: go version && codex --version
     steps:
       - uses: actions/checkout@v7
